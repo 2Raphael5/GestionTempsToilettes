@@ -11,6 +11,10 @@ class ComposerStaticInit62e10e6c8df9afc192311b196c75bb33
         array (
             'ZipStream\\' => 10,
         ),
+        'R' => 
+        array (
+            'Raphaelahmn\\GestionTempsToilettes\\' => 34,
+        ),
         'P' => 
         array (
             'Psr\\SimpleCache\\' => 16,
@@ -33,6 +37,10 @@ class ComposerStaticInit62e10e6c8df9afc192311b196c75bb33
         'ZipStream\\' => 
         array (
             0 => __DIR__ . '/..' . '/maennchen/zipstream-php/src',
+        ),
+        'Raphaelahmn\\GestionTempsToilettes\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/src',
         ),
         'Psr\\SimpleCache\\' => 
         array (

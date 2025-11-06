@@ -1,0 +1,19 @@
+{
+    "name": "raphaelahmn/gestion-temps-toilettes",
+    "description": "ll",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Raphaelahmn\\GestionTempsToilettes\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Raphaelahmn"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require": {
+        "phpoffice/phpspreadsheet": "^5.2"
+    }
+}

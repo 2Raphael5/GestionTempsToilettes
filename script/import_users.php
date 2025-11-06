@@ -1,7 +1,7 @@
 #!/usr/bin/php
 <?php
 require_once('./vendor/autoload.php');
-
+require_once('fonction.php');
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
@@ -16,26 +16,26 @@ if (!file_exists("data/".$argv[1])) {
     die;
 }
 $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load("data/".$argv[1]); 
-$data = $spreadsheet->getActiveSheet()->toArray(null,true,true,true);
-foreach ($data as $indexData => $eleve) 
+$listeEleve = $spreadsheet->getActiveSheet()->toArray(null,true,true,true);
+foreach ($listeEleve as $indexEleve => $eleve) 
 {
-    $continue = true;
+    $continuer = true;
 
-    foreach ($eleve as $indexValue => $value2) 
+    foreach ($eleve as $proprieties => $valuePropriete) 
     {
-        if ($value2 == null) 
+        if ($valuePropriete == null) 
         {
-            $continue = false;
+            $continuer = false;
         }
     }
 
-    if (!$continue) 
+    if (!$continuer) 
     {
-        unset($data[$indexData]);
+        unset($listeEleve[$indexEleve]);
     }
     
 }
-$arrayComparaison = [
+$listeComparaison = [
     'A' => "No",
     'B' =>"Groupe",
     'C' => "Nom",
@@ -43,12 +43,15 @@ $arrayComparaison = [
     'E' => "Date de naissance",
     'F' =>"Sexe"
 ];
-if ($data[2] != $arrayComparaison) 
+
+if ($listeEleve[2] != $listeComparaison) 
 {
     echo "Il y a un problème dans la mise en forme du fichier";
+    die;
 }
-else 
-{
-    unset($data[2]);
-    var_dump($data);
+unset($listeEleve[2]);
+foreach ($listeEleve as $indexEleve => $eleve) {
+    ajoutClasseBD($eleve["B"]);
+    ajoutEleveBD($eleve["C"], $eleve["D"], $eleve["F"], $eleve["B"]);
 }
+echo "Importation dans la base de donnée réussi";
