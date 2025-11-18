@@ -1,9 +1,10 @@
 #!/usr/bin/php
 <?php
 require_once('./vendor/autoload.php');
-require_once('fonction.php');
+
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+use Raphaelahmn\GestionTempsToilettes\Model\Database as bdd;
 
 if($argc  < 2 || $argc > 2)
 {
@@ -50,8 +51,13 @@ if ($listeEleve[2] != $listeComparaison)
     die;
 }
 unset($listeEleve[2]);
+
+$database = new bdd();
+
+
 foreach ($listeEleve as $indexEleve => $eleve) {
-    ajoutClasseBD($eleve["B"]);
-    ajoutEleveBD($eleve["C"], $eleve["D"], $eleve["F"], $eleve["B"]);
+
+    $database->ajoutClasseBD($eleve["B"]);
+    $database->ajoutEleveBD($eleve["C"], $eleve["D"], $eleve["F"], $eleve["B"]);
 }
 echo "Importation dans la base de donnée réussi";

@@ -1,0 +1,12 @@
+{
+    "premierEtage":[
+        "toilettes1"
+    ],
+
+    "deuxiemeEtage":[
+        "toilettes2"
+    ],
+    "troisiemeEtage":[
+        "toilettes3"
+    ]
+}
